@@ -51,7 +51,7 @@
 
     <nav class="abas">
       {#each abas as a (a.id)}
-        <button class:ativa={app.aba === a.id} onclick={() => mudarAba(a.id)}><span class="longo">Seleção do </span>{a.nome}</button>
+        <button class:ativa={app.aba === a.id} onclick={() => mudarAba(a.id)}><span class="longo">Seleção do</span> {a.nome}</button>
       {/each}
       <button class="numeros" class:ativa={app.aba === 'numeros'} onclick={() => mudarAba('numeros')}>Números</button>
     </nav>

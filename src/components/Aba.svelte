@@ -194,8 +194,8 @@
     font-size: 0.92rem;
   }
   .rodadas button:hover { color: var(--texto); }
-  .rodadas button.ativa { background: var(--chip); color: var(--texto); }
-  .rodadas .nova { margin-left: auto; color: var(--destaque); }
+  .rodadas button.ativa { background: var(--texto); color: var(--fundo); }
+  .rodadas .nova { margin-left: auto; color: var(--destaque-texto); text-decoration: underline; text-decoration-color: var(--destaque); text-decoration-thickness: 2px; text-underline-offset: 4px; }
 
   .importar {
     padding: 20px;
@@ -214,7 +214,7 @@
     background: var(--fundo);
   }
   .importar .nota { margin: 12px 0 0; font-size: 0.88rem; color: var(--suave); }
-  .erro { color: var(--destaque); font-size: 0.9rem; margin: 8px 0 0 !important; }
+  .erro { color: var(--texto); font-weight: 500; font-size: 0.9rem; margin: 8px 0 0 !important; }
 
   .cabecalho { margin-bottom: 20px; }
   h2, .titulo-edicao {

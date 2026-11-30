@@ -1,11 +1,14 @@
 :root {
-  --fundo: #fbfaf7;
-  --texto: #1b1a18;
-  --suave: #6f6b64;
-  --linha: #e7e4dd;
-  --linha-forte: #c9c5bc;
-  --chip: #efece5;
-  --destaque: #c2412d;
+  --fundo: #ffffff;
+  --texto: #000000;
+  --suave: rgb(0 0 0 / 0.56);
+  --linha: rgb(0 0 0 / 0.1);
+  --linha-forte: rgb(0 0 0 / 0.28);
+  --destaque: #00c8b5;
+  --chip: rgb(0 200 181 / 0.16);
+  /* acento usado em texto: o verde-água puro some no branco, então no claro o texto fica preto */
+  --destaque-texto: #000000;
+  --sobre-destaque: #000000;
   --largura: 760px;
   --gutter: 20px;
   color-scheme: light;
@@ -13,13 +16,13 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --fundo: #151413;
-    --texto: #ecebe7;
-    --suave: #9a968e;
-    --linha: #2a2826;
-    --linha-forte: #45423e;
-    --chip: #2a2826;
-    --destaque: #eb6b55;
+    --fundo: #000000;
+    --texto: #ffffff;
+    --suave: rgb(255 255 255 / 0.6);
+    --linha: rgb(255 255 255 / 0.12);
+    --linha-forte: rgb(255 255 255 / 0.3);
+    --chip: rgb(0 200 181 / 0.2);
+    --destaque-texto: #00c8b5;
     color-scheme: dark;
   }
 }
@@ -57,7 +60,7 @@ button {
 button:disabled { opacity: 0.5; cursor: default; }
 
 :focus-visible {
-  outline: 2px solid var(--destaque);
+  outline: 2px solid var(--texto);
   outline-offset: 2px;
 }
 
@@ -68,8 +71,9 @@ a { color: inherit; text-underline-offset: 3px; }
 .botao {
   padding: 9px 16px;
   border-radius: 10px;
-  background: var(--texto);
-  color: var(--fundo);
+  background: var(--destaque);
+  color: var(--sobre-destaque);
+  font-weight: 500;
   white-space: nowrap;
 }
 .botao:hover:not(:disabled) { opacity: 0.88; }

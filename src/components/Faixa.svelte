@@ -189,8 +189,8 @@
     place-items: center;
     color: var(--fundo);
   }
-  .caixa.ligada { background: var(--texto); border-color: var(--texto); }
-  .marcar input:focus-visible + .caixa { outline: 2px solid var(--destaque); outline-offset: 2px; }
+  .caixa.ligada { background: var(--destaque); border-color: var(--destaque); color: var(--sobre-destaque); }
+  .marcar input:focus-visible + .caixa { outline: 2px solid var(--texto); outline-offset: 2px; }
 
   .capa {
     position: relative;
@@ -223,7 +223,8 @@
     text-overflow: ellipsis;
     white-space: nowrap;
   }
-  .tocando h3 { color: var(--destaque); }
+  .tocando h3 { color: var(--destaque-texto); }
+  .tocando .capa { box-shadow: 0 0 0 2px var(--destaque); }
   .titulo p {
     margin: 2px 0 0;
     color: var(--suave);
@@ -295,7 +296,7 @@
     background: none;
     font-variant-numeric: tabular-nums;
   }
-  .destaque { color: var(--destaque); }
+  .destaque { color: var(--destaque-texto); text-decoration-color: var(--destaque); text-decoration-thickness: 2px; }
 
   .resposta {
     margin-top: 14px;
@@ -323,7 +324,7 @@
     border-radius: 999px;
     color: var(--suave);
   }
-  .pilula.ativa { background: var(--texto); color: var(--fundo); border-color: var(--texto); }
+  .pilula.ativa { background: var(--destaque); color: var(--sobre-destaque); border-color: var(--destaque); }
   .icone-botao { color: var(--suave); padding: 6px; border-radius: 999px; display: grid; }
   .icone-botao:hover { color: var(--texto); }
   .icone-botao.amei, .icone-botao.fogo { color: var(--destaque); }
