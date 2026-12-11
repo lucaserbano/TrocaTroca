@@ -2,6 +2,7 @@
   import { onMount } from 'svelte'
   import { app, abrir, nome, outro, mudarAba, escolherQuem, recarregar } from './lib/estado.svelte.js'
   import * as spotify from './lib/spotify.js'
+  import { preparar, encerrar } from './lib/tocador.svelte.js'
   import Porta from './components/Porta.svelte'
   import Aba from './components/Aba.svelte'
   import Numeros from './components/Numeros.svelte'
@@ -10,7 +11,7 @@
   import Icone from './components/Icone.svelte'
 
   onMount(() => {
-    abrir()
+    abrir().then(() => preparar().catch(() => {}))
     // Ao voltar para a aba do navegador, traz o que o outro fez
     const aoVoltar = () => {
       if (document.visibilityState === 'visible' && app.fase === 'pronto') recarregar().catch(() => {})
@@ -44,7 +45,7 @@
         <span>Você é o {nome(app.quem)}.</span>
         <button class="texto-acao" onclick={() => escolherQuem(outro(app.quem))}>Trocar</button>
         {#if conectadoSpotify}
-          <button class="texto-acao" onclick={() => { spotify.desconectar(); conectadoSpotify = false }}>Desconectar Spotify</button>
+          <button class="texto-acao" onclick={() => { spotify.desconectar(); encerrar(); conectadoSpotify = false }}>Desconectar Spotify</button>
         {/if}
       </div>
     </header>

@@ -10,6 +10,11 @@ const ESCOPOS = [
   'playlist-read-collaborative',
   'playlist-modify-private',
   'playlist-modify-public',
+  // para tocar a música inteira dentro do site (Web Playback SDK)
+  'streaming',
+  'user-read-email',
+  'user-read-private',
+  'user-modify-playback-state',
 ].join(' ')
 
 const K_TOKEN = 'troca.spotify.token'
@@ -41,6 +46,10 @@ export function conectado() {
   return !!ler(K_TOKEN)?.refresh_token || !!ler(K_TOKEN)?.access_token
 }
 
+export function temEscopo(escopo) {
+  return (ler(K_TOKEN)?.scope || '').split(' ').includes(escopo)
+}
+
 export function desconectar() {
   gravar(K_TOKEN, null)
 }
@@ -66,6 +75,7 @@ function salvarToken(dados) {
   gravar(K_TOKEN, {
     access_token: dados.access_token,
     refresh_token: dados.refresh_token || antigo.refresh_token,
+    scope: dados.scope || antigo.scope || '',
     expira: Date.now() + (dados.expires_in - 60) * 1000,
   })
 }
@@ -101,7 +111,7 @@ export async function concluirLogin() {
   return { ok: true, volta }
 }
 
-async function token() {
+export async function token() {
   const t = ler(K_TOKEN)
   if (!t) throw new SemConexao()
   if (t.access_token && Date.now() < t.expira) return t.access_token
@@ -145,7 +155,8 @@ async function api(caminho, opcoes = {}) {
     e.status = resp.status
     throw e
   }
-  return resp.status === 204 ? null : resp.json()
+  const texto = await resp.text()
+  return texto ? JSON.parse(texto) : null
 }
 
 function mensagemDeErro(status) {
@@ -227,4 +238,12 @@ export async function criarPlaylist(nome, descricao, spotifyIds) {
     )
   }
   return playlist.external_urls?.spotify ?? `https://open.spotify.com/playlist/${playlist.id}`
+}
+
+// Toca a música inteira, do ponto pedido, no player do site
+export async function tocarEm(dispositivo, spotifyId, posicaoMs = 0) {
+  await api(`/me/player/play?device_id=${encodeURIComponent(dispositivo)}`, {
+    method: 'PUT',
+    body: JSON.stringify({ uris: [`spotify:track:${spotifyId}`], position_ms: posicaoMs }),
+  })
 }

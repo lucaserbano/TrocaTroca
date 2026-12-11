@@ -2,6 +2,7 @@ import * as db from './db.js'
 import * as spotify from './spotify.js'
 import { PESSOAS } from '../config.js'
 import { mesCurto } from './util.js'
+import { ativar } from './tocador.svelte.js'
 
 const K_CHAVE = 'troca.chave'
 const K_QUEM = 'troca.quem'
@@ -193,6 +194,7 @@ export async function reagir(musicaId, campos) {
 }
 
 export function tocar(musica, inicio = 0) {
+  ativar()
   app.tocando = { spotify_id: musica.spotify_id, inicio: inicio || 0, chave: Math.random() }
   if (!app.quem || musica.rodada_id == null) return
   const dono = rodadaDe(musica)?.dono

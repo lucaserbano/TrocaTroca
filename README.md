@@ -9,6 +9,7 @@ Endereço: https://lucaserbano.github.io/TrocaTroca/
 - Cada um cola o link de uma playlist que fez no Spotify. Ela vira uma "troca" na sua aba.
 - Quem mandou escreve por que escolheu cada música, coloca labels e pode marcar um minuto para prestar atenção.
 - Quem recebe ouve no player do site, marca como ouvida, reage e responde.
+- Com o Spotify conectado e conta Premium, a música toca inteira e do começo, no computador. Sem isso (ou no celular), o site usa o player embutido do Spotify, que pode tocar só uma prévia de 30 segundos.
 - Dá para selecionar músicas (das duas abas) e criar uma playlist nova no seu Spotify.
 - A aba Números mostra labels mais usadas, artistas em comum e quanto cada um acertou.
 
